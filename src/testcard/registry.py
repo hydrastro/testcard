@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 GROUPS = {
-    "broadcast": "Round broadcast cards",
+    "broadcast": "Broadcast test cards",
     "bars": "Colour bars",
     "levels": "Black, white and grey levels",
     "colour": "Colour",

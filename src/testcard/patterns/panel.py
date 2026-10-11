@@ -60,3 +60,52 @@ def noise(w, h, p, label):
     svg = Svg(w, h)
     svg.set_raster(Raster(w, h, rows))
     return svg
+
+
+@pattern("subpixel", "panel", "Subpixels (RGB stripes)", label=False)
+def subpixel(w, h, p, label):
+    """Single-pixel lines of pure red, green and blue, and white and black,
+    vertical in the top half and horizontal in the bottom half. Up close
+    (or with a magnifier) each line lights one subpixel column or row.
+    The left blocks repeat R G B, the right blocks B G R: text looks
+    sharper with subpixel smoothing set to the order whose lines look
+    cleaner. Also shows whether the picture is scaled: then the lines blur
+    into each other."""
+    svg = Svg(w, h)
+    svg.rect(0, 0, w, h, "#000000")
+    order = [("#ff0000", "#00ff00", "#0000ff"), ("#0000ff", "#00ff00", "#ff0000")]
+    half_w, half_h = w // 2, h // 2
+    for side, colours in enumerate(order):
+        x0 = side * half_w
+        for x in range(x0, x0 + half_w):
+            svg.rect(x, 0, 1, half_h, colours[(x - x0) % 3])
+        for y in range(half_h, h):
+            k = (y - half_h) % 3
+            svg.rect(x0, y, half_w, 1, colours[k])
+    # a white and a black stripe through the middle, one pixel each
+    for y, colour in ((half_h - 2, "#ffffff"), (half_h - 1, "#000000")):
+        if 0 <= y < h:
+            svg.rect(0, y, w, 1, colour)
+    return svg
+
+
+@pattern("viewing-angle", "panel", "Viewing angle (grey squares)", label=False)
+def viewing_angle(w, h, p, label):
+    """Three bands of grey (dark, middle, light), each with squares a few
+    code values lighter and darker than the band. Seen straight on, every
+    square is barely visible. Move your head up, down and sideways: on
+    TN panels the bands change brightness and the squares vanish or
+    invert towards the screen's edges; IPS and OLED panels hardly change."""
+    svg = Svg(w, h)
+    bands = [40, 128, 210]
+    edges_y = [round(k * h / 3) for k in range(4)]
+    for k, base in enumerate(bands):
+        y0, y1 = edges_y[k], edges_y[k + 1]
+        svg.rect(0, y0, w, y1 - y0, f"#{base:02x}{base:02x}{base:02x}")
+        s = (y1 - y0) * 0.5
+        for i, delta in enumerate((-8, -4, 4, 8)):
+            v = max(0, min(255, base + delta))
+            x = w * (i + 0.5) / 4 - s / 2
+            svg.rect(round(x), round(y0 + (y1 - y0 - s) / 2), round(s), round(s),
+                     f"#{v:02x}{v:02x}{v:02x}")
+    return svg

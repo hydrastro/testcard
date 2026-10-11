@@ -10,11 +10,12 @@ test:
 lint:
 	ruff check src tests
 
-# The images in the README and docs/patterns.md.
+# The images in the README and docs/patterns.md: SVG, drawn from the code
+# like everything else (tests/test_gallery.py checks they are current).
 gallery:
-	rm -f docs/gallery/*.png
-	$(RUN) all -s 480x270 --name '{pattern}.{format}' -o docs/gallery
-	$(RUN) all -s 320x180 --columns 8 --contact-sheet docs/contact-sheet.png
+	rm -f docs/gallery/*.svg
+	$(RUN) all -s 480x270 -f svg --name '{pattern}.{format}' -o docs/gallery
+	$(RUN) all -s 320x180 --columns 8 --contact-sheet docs/contact-sheet.svg
 
 docs:
 	$(RUN) --markdown > docs/patterns.md

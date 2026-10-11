@@ -3,6 +3,20 @@
 All notable changes are listed here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- 11 new cards: `rca-monoscope` (the "Indian head" layout, with a
+  geometric centre instead of the portrait), `test-card-f` (the frame,
+  without the photo), `smpte-rp133` (medical displays), `ball-chart`,
+  `keystone`, `focus`, `wedges`, `colour-wheel`, `cie-1931`, `subpixel`
+  and `viewing-angle`.
+- A `--name` ending in .svg (or .pdf, .png) chooses the format; the
+  gallery had PNG data in .svg files, which Firefox refused.
+
+- The pictures in the README and docs/ are SVG made by `make gallery`
+  from the code, no longer stored PNGs; a test checks they are current.
+- `hue-sweep` is drawn with gradients instead of pixels.
+
 ## 1.0.0 (2026-10-11)
 
 First release as a standalone project (previously a script in hydrastro's

@@ -4,7 +4,7 @@ import math
 
 from ..raster import Raster
 from ..registry import pattern
-from ._common import Svg, edges, level
+from ._common import Svg, caption, edges, level
 
 WHITE, BLACK = (255, 255, 255), (0, 0, 0)
 
@@ -248,4 +248,69 @@ def text(w, h, p, label):
                      anchor="start", weight="normal")
             y += size * 0.675
         svg.clip_end()
+    return svg
+
+
+@pattern("focus", "sharpness", "Focus (rows of H)", label=False)
+def focus(w, h, p, label):
+    """The screen full of the letter H, the classic pattern for focusing CRTs
+    and projector lenses: the letter has vertical and horizontal strokes
+    and nothing round. Every H should be equally crisp, in the corners as
+    in the centre. Large letters at the top, small ones below."""
+    svg = Svg(w, h)
+    svg.rect(0, 0, w, h, "#000000")
+    sizes = [h / 14, h / 20, h / 28, h / 40, h / 56]
+    rows = [s for s in sizes for _ in range(2)]
+    total = sum(s * 1.25 for s in rows)
+    y = 0.0
+    for size in rows:
+        line_h = size * 1.25 * h / total          # spread over the whole height
+        count = max(1, int(w / (size * 0.6)) + 1)
+        svg.text(0, y + line_h / 2, "H" * count, size, "#ffffff", anchor="start",
+                 weight="normal")
+        y += line_h
+    return svg
+
+
+def _fan(svg, x0, y0, length, near, far, lines, colour, lw, vertical):
+    """Lines spread `far` apart at one end and `near` apart at the other."""
+    for k in range(lines):
+        t = k - (lines - 1) / 2
+        if vertical:
+            svg.line(x0 + t * far, y0, x0 + t * near, y0 + length, colour, lw)
+        else:
+            svg.line(x0, y0 + t * far, x0 + length, y0 + t * near, colour, lw)
+
+
+@pattern("wedges", "sharpness", "Resolution wedges")
+def wedges(w, h, p, label):
+    """Four fans of black lines on white that converge to one line per two
+    pixels (one pixel black, one white), two horizontal and two vertical,
+    with the spacing in pixels marked along them, in the style of camera
+    resolution charts. Where the lines blur into grey is the resolution
+    limit of the screen, or of the camera filming it; moire before that
+    point means scaling or aliasing."""
+    svg = Svg(w, h)
+    svg.rect(0, 0, w, h, "#ffffff")
+    far = max(4, round(h / 90))
+    n = 9
+    size = max(1, h / 50)
+    qw, qh = w / 2, h / 2
+    for k, (qx, qy) in enumerate([(0, 0), (qw, 0), (0, qh), (qw, qh)]):
+        vertical = k in (1, 2)
+        cx, cy = qx + qw / 2, qy + qh / 2
+        if vertical:
+            length = 0.75 * qh
+            y0 = cy - length / 2
+            _fan(svg, cx, y0, length, 2, far, n, "#000000", 1, vertical=True)
+            for f, px in [(0, far), (0.5, (far + 2) / 2), (1, 2)]:
+                svg.text(cx + far * n / 2 + size, y0 + f * length, f"{px:g} px", size, "#000000",
+                         anchor="start")
+        else:
+            length = 0.75 * qw
+            x0 = cx - length / 2
+            _fan(svg, x0, cy, length, 2, far, n, "#000000", 1, vertical=False)
+            for f, px in [(0, far), (0.5, (far + 2) / 2), (1, 2)]:
+                svg.text(x0 + f * length, cy - far * n / 2 - size, f"{px:g} px", size, "#000000")
+    caption(svg, p, label, w / 2, h / 2, h * 0.05)
     return svg

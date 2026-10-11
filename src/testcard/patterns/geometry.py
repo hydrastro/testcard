@@ -190,3 +190,51 @@ def ruler(w, h, p, label):
     return svg
 
 
+
+
+@pattern("ball-chart", "geometry", "Ball chart (linearity)")
+def ball_chart(w, h, p, label):
+    """Rows of equal white circles on black, the linearity chart of CRT
+    service manuals. Every circle should be round and the same size all
+    over the screen: circles that grow towards one side show non-linear
+    scanning (CRT) or a lens that stretches the edges (projector)."""
+    svg = Svg(w, h)
+    svg.rect(0, 0, w, h, "#000000")
+    rows = 7
+    pitch = h / rows
+    cols = max(1, round(w / pitch))
+    pw = w / cols
+    r = 0.42 * min(pitch, pw)
+    lw = max(1, h / 540)
+    for i in range(cols):
+        for j in range(rows):
+            x, y = (i + 0.5) * pw, (j + 0.5) * pitch
+            svg.circle(x, y, r, stroke="#ffffff", width=2 * lw)
+            svg.line(x - r * 0.25, y, x + r * 0.25, y, "#ffffff", lw)
+            svg.line(x, y - r * 0.25, x, y + r * 0.25, "#ffffff", lw)
+    caption(svg, p, label, w / 2, h / 2, pitch * 0.35)
+    return svg
+
+
+@pattern("keystone", "geometry", "Keystone and alignment (projectors)")
+def keystone(w, h, p, label):
+    """Nested rectangles at 100%, 90%, 75% and 50% of the picture, the two
+    diagonals and the centre lines. For projectors: the outer rectangle
+    must be a rectangle on the wall (no keystone), touch the screen's
+    edges (size and position), and the diagonals must cross exactly on
+    the centre lines."""
+    svg = Svg(w, h)
+    svg.rect(0, 0, w, h, "#000000")
+    lw = max(1, round(h / 360))
+    for f, colour in [(1.0, "#ffffff"), (0.9, "#ffff00"), (0.75, "#00ffff"), (0.5, "#ff00ff")]:
+        fw, fh = round(w * f), round(h * f)
+        svg.frame((w - fw) // 2, (h - fh) // 2, fw, fh, colour, lw)
+    svg.line(0, 0, w, h, "#ffffff", lw)
+    svg.line(w, 0, 0, h, "#ffffff", lw)
+    svg.rect(w // 2 - lw // 2, 0, lw, h, "#808080")
+    svg.rect(0, h // 2 - lw // 2, w, lw, "#808080")
+    for f in (0.9, 0.75, 0.5):
+        svg.text(w * (1 - f) / 2 + 0.02 * h, h * (1 - f) / 2 + 0.035 * h,
+                 f"{round(f * 100)}%", 0.03 * h, "#ffffff", anchor="start")
+    caption(svg, p, label, w / 2, h * 0.62, h * 0.05)
+    return svg

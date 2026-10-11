@@ -105,7 +105,7 @@ def markdown():
             if p.label:
                 notes.append("shows `--label`")
             out += [f"### `{p.name}`: {p.title}", "",
-                    f'<img src="gallery/{p.name}.png" width="480" alt="{p.title}">', "",
+                    f'<img src="gallery/{p.name}.svg" width="480" alt="{p.title}">', "",
                     textwrap.fill(" ".join(p.doc.split("\n\n")[0].split()), 78)]
             for para in p.doc.split("\n\n")[1:]:
                 out += ["", textwrap.fill(" ".join(para.split()), 78)]
@@ -209,7 +209,11 @@ def main(argv=None):
             if out == "-" or (out and os.path.splitext(out)[1].lstrip(".").lower()
                               in render.FORMATS and not os.path.isdir(out)):
                 ap.error("with several cards, --output must be a folder")
-            fmt = args.format or "png"
+            # a --name ending in .svg (or .pdf, .png) chooses the format too
+            name_ext = os.path.splitext(args.name)[1].lstrip(".").lower()
+            fmt = args.format or (name_ext if name_ext in render.FORMATS else "png")
+            if args.format and name_ext in render.FORMATS and name_ext != args.format:
+                ap.error(f"--name ends in .{name_ext} but the format is {args.format}")
             try:
                 targets = [os.path.join(out or ".", filename(p, s, pal, fmt, args.name))
                            for p, s, pal in jobs]

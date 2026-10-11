@@ -92,12 +92,16 @@ class Svg:
 
     def gradient(self, stops, vertical=False):
         """A linear gradient across the shape it fills; returns the fill value.
-        stops: list of (offset 0..1, colour)."""
+        stops: list of (offset 0..1, colour) or (offset, colour, opacity)."""
         gid = self.uid("g")
         x2, y2 = ("0", "1") if vertical else ("1", "0")
+
+        def stop(o, c, a=1):
+            opacity = f' stop-opacity="{num(a)}"' if a != 1 else ""
+            return f'<stop offset="{num(o)}" stop-color="{c}"{opacity}/>'
+
         self.add(f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="{x2}" y2="{y2}">'
-                 + "".join(f'<stop offset="{num(o)}" stop-color="{c}"/>' for o, c in stops)
-                 + "</linearGradient></defs>")
+                 + "".join(stop(*s) for s in stops) + "</linearGradient></defs>")
         return f"url(#{gid})"
 
     def clip_begin(self, shape):

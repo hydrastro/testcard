@@ -2,10 +2,11 @@
 
 **TV test cards and display test patterns, drawn at any resolution.**
 
-![Every pattern](docs/contact-sheet.png)
+![Every pattern](docs/contact-sheet.svg)
 
-`testcard` draws 44 test cards and calibration patterns: the round
-broadcast cards, colour bars, black and white levels, gamma, ramps, zone
+`testcard` draws 55 test cards and calibration patterns: the classic
+broadcast cards (PM5544, FuBK, the RCA monoscope, Test Card F, SMPTE
+RP 133), colour bars, black and white levels, gamma, ramps, zone
 plate, Siemens stars, safe areas, overscan, LCD inversion patterns and
 more. Every card is computed for the exact size you ask for, so lines
 land on whole pixels and circles stay round, from a 320×240 handheld to
@@ -97,13 +98,13 @@ open("star.svg", "w").write(svg.document())
 
 | Group | Patterns |
 |---|---|
-| Round broadcast cards | `pm5544` `pm5544-full` `fubk` `spectrum` `grid` |
+| Broadcast test cards | `pm5544` `pm5544-full` `fubk` `spectrum` `grid` `rca-monoscope` `test-card-f` `smpte-rp133` |
 | Colour bars | `smpte` `smpte-hd` `ebu-bars` `ebu-bars-75` |
 | Levels | `black-level` `white-level` `pluge` `greyscale` `ramps` `gamma` |
-| Colour | `patches24` `hue-sweep` `solid-black` `solid-white` `solid-grey` `solid-red` `solid-green` `solid-blue` `solid-cyan` `solid-magenta` `solid-yellow` |
-| Geometry | `crosshatch` `dots` `aspect` `safe-areas` `overscan` `border` `ruler` |
-| Sharpness | `zoneplate` `siemens-star` `multiburst` `checkerboard` `ansi-contrast` `pixel-checkerboard` `pixel-lines` `resolution` `text` |
-| LCD panels | `inversion` `noise` |
+| Colour | `patches24` `hue-sweep` `solid-black` `solid-white` `solid-grey` `solid-red` `solid-green` `solid-blue` `solid-cyan` `solid-magenta` `solid-yellow` `colour-wheel` `cie-1931` |
+| Geometry | `crosshatch` `dots` `aspect` `safe-areas` `overscan` `border` `ruler` `ball-chart` `keystone` |
+| Sharpness | `zoneplate` `siemens-star` `multiburst` `checkerboard` `ansi-contrast` `pixel-checkerboard` `pixel-lines` `resolution` `text` `focus` `wedges` |
+| LCD panels | `inversion` `noise` `subpixel` `viewing-angle` |
 
 Pictures and what each one is for: [docs/patterns.md](docs/patterns.md).
 
@@ -115,6 +116,28 @@ Pictures and what each one is for: [docs/patterns.md](docs/patterns.md).
 4. `gamma`: the squares vanish around 2.2 → normal sRGB response.
 5. `ramps`: smooth, no bands → enough bit depth along the way.
 6. `solid-*` in a dark room → dead or stuck pixels, backlight bleed.
+
+## Vectors or pixels?
+
+Almost every card is pure vector graphics: shapes and gradients, so the
+SVG and PDF scale to any size and print sharply. Eight cards are pixel
+images on purpose, because what they test **is** individual pixels:
+
+| Card | Why it can't be a vector |
+|---|---|
+| `pixel-checkerboard`, `pixel-lines`, `inversion` | alternating single pixels; a vector version gets anti-aliased into flat grey, or changes when scaled |
+| `gamma` (the striped fields) | needs exactly one bright line, one dark line |
+| `zoneplate`, `multiburst` | cosine waves sampled once per pixel, up to the finest detail a screen can show; SVG has no sine primitive, and approximating them with shapes would add the very artefacts they are meant to reveal |
+| `noise` | random per pixel by definition |
+
+These are still computed for the size you ask; they're never a stored
+image scaled up. They're written as PNG (embedded at 1:1 in SVG and PDF).
+The pictures in this README and in `docs/` are SVG files made by
+`make gallery` from the same code, so there are no stored images in the
+repository either: the eight pixel cards are PNG data inside their SVG.
+Python's standard library is enough for that: a PNG is a small header,
+the rows of pixels compressed with zlib, and a CRC32 per chunk (see
+`src/testcard/raster.py`).
 
 ## About the cards
 

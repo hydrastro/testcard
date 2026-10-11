@@ -69,6 +69,16 @@ class CliTests(unittest.TestCase):
         self.assertIn("pluge-32x18.svg", names)
         self.assertEqual(len(names), 2 * 6)
 
+    def test_name_template_chooses_the_format(self):
+        code, _, _ = run("smpte", "dots", "-s", "64x36", "--name", "{pattern}.svg", "-o", self.tmp)
+        self.assertEqual(code, 0)
+        with open(os.path.join(self.tmp, "smpte.svg"), "rb") as f:
+            self.assertTrue(f.read(5) in (b"<?xml", b"<svg "))
+        code, _, err = run("smpte", "dots", "-s", "64x36", "-f", "png", "--name", "{pattern}.svg",
+                           "-o", self.tmp)
+        self.assertEqual(code, 2)
+        self.assertIn("--name ends in .svg", err)
+
     def test_palette_suffix_only_where_it_matters(self):
         code, _, _ = run("grid", "black-level", "-s", "40x30", "-p", "classic,dotfiles", "-f", "svg",
                          "-o", self.path("o"))
