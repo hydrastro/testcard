@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testcard"
+version = "1.0.0"
+description = "TV test cards and display test patterns, drawn at any resolution"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "hydrastro" }]
+keywords = ["test card", "test pattern", "calibration", "monitor", "display", "svg"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Video :: Display",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Only needed for PNG/PDF output when rsvg-convert is not installed.
+cairo = ["cairosvg"]
+
+[project.urls]
+Homepage = "https://github.com/hydrastro/testcard"
+Issues = "https://github.com/hydrastro/testcard/issues"
+
+[project.scripts]
+testcard = "testcard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E731"]   # small lambdas for coordinates read better than defs
