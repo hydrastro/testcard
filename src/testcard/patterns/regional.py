@@ -78,7 +78,7 @@ def _wedge(svg, x0, y0, x1, y1, lines, far, near, fill, even=False):
     for k in range(lines):
         c = k - (lines - 1) / 2
         side_a, side_b = [], []
-        for t, q in zip(ts, periods):
+        for t, q in zip(ts, periods, strict=True):
             px, py = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
             side_a.append((px + nx * (c * q - q / 4), py + ny * (c * q - q / 4)))
             side_b.append((px + nx * (c * q + q / 4), py + ny * (c * q + q / 4)))
@@ -767,7 +767,7 @@ def china_hdtv(w, h, p, label):
     svg.line(R.x(1240), R.y(192), R.x(1297), R.y(245), white, lw)
     svg.line(R.x(1240), R.y(598), R.x(1297), R.y(543), white, lw)
     for (x, y), col in zip([(1232, 278), (1320, 278), (1232, 365), (1320, 365), (1232, 453), (1320, 453)],
-                           ["#00a080", "#ff6080", "#808000", "#8080ff", "#a07800", "#6080ff"]):
+                           ["#00a080", "#ff6080", "#808000", "#8080ff", "#a07800", "#6080ff"], strict=True):
         R.rect(svg, x, y, x + 73, y + 57, col)
 
     # bottom: chroma gratings, colour bars, grey steps

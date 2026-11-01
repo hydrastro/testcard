@@ -14,7 +14,7 @@ more. Every card is computed for the exact size you ask for, so lines
 land on whole pixels and circles stay round, from a 320×240 handheld to
 an 8K TV. Nothing is a scaled picture.
 
-- **No dependencies**: Python 3.9+ only. SVG output and the pixel-exact
+- **No dependencies**: Python 3.10+ only. SVG output and the pixel-exact
   cards (zone plate, checkerboards, noise...) need nothing else; other
   cards as PNG or PDF use `rsvg-convert` (librsvg) if installed.
 - **Explains itself**: `testcard --list --long` and

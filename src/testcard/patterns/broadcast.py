@@ -2,6 +2,7 @@
 layouts, computed for the exact size asked."""
 
 import math
+from itertools import pairwise
 
 from ..registry import pattern
 from ._common import Svg, grey, grid_lines, label_colour, mix
@@ -273,8 +274,8 @@ def spectrum(w, h, p, label):
         svg.text(X(c), Y(0.280), str(k + 1), 0.030 * h, "#ffffff")
     band(0.320, 0.390, rainbow)                       # the spectrum
     edges = [-1, -0.300, -0.143, -0.037, 0.045, 0.158, 0.306, 1]   # colour blocks
-    for (a, b), col in zip(zip(edges, edges[1:]), ["#ffee00", "#8c8cc8", "#50b048", black,
-                                                     "#d0508c", "#e01c1c", "#4a2a8a"]):
+    for (a, b), col in zip(pairwise(edges), ["#ffee00", "#8c8cc8", "#50b048", black,
+                                             "#d0508c", "#e01c1c", "#4a2a8a"], strict=True):
         box(a, b, 0.390, 0.460, col)
     band(0.460, 0.535, black)                         # black band, the grid shows through
     gx = cx % u

@@ -7,7 +7,7 @@ name = "testcard"
 version = "1.0.0"
 description = "TV test cards and display test patterns, drawn at any resolution"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "hydrastro" }]
 keywords = ["test card", "test pattern", "calibration", "monitor", "display", "svg"]

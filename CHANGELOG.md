@@ -5,6 +5,8 @@ All notable changes are listed here. Versions follow
 
 ## Unreleased
 
+- Python 3.10 or newer: 3.9 is past its end of life, and CI runners no
+  longer provide it.
 - 11 more cards: `rca-indian-head` (the 1939 RCA card with its
   portrait, stored as vector shapes and following the palette),
   `zenith` (the Zenith monoscope), `gb2097` (the CCTV round card),

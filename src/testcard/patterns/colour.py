@@ -212,7 +212,7 @@ def cie_1931(w, h, p, label):
              for k in range(1, 13)]                 # the line of purples
     outline = " ".join(f"{pt(x, y)[0]:.2f},{pt(x, y)[1]:.2f}" for x, y in edge)
     svg.clip_begin(f'<polygon points="{outline}"/>')
-    for (x0, y0), (x1, y1) in zip(edge, edge[1:] + edge[:1]):
+    for (x0, y0), (x1, y1) in zip(edge, edge[1:] + edge[:1], strict=True):
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2
         ex, ey = pt(mx, my)
         gid = svg.uid("cie")

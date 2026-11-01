@@ -221,7 +221,7 @@ def main(argv=None):
                 ap.error(str(e))
             if len(set(targets)) != len(targets):
                 ap.error("--name gives several cards the same file name")
-        for (p, (w, h), pal), target in zip(jobs, targets):
+        for (p, (w, h), pal), target in zip(jobs, targets, strict=True):
             render.write(p.draw(w, h, pal, args.label), target, fmt)
             if target != "-":
                 print(target)

@@ -13,7 +13,7 @@ def hexc(r, g, b):
 
 def mix(a, b, t):
     """Colour a..b at t (0..1), mixed per channel in sRGB values."""
-    return hexc(*(x + (y - x) * t for x, y in zip(rgb(a), rgb(b))))
+    return hexc(*(x + (y - x) * t for x, y in zip(rgb(a), rgb(b), strict=True)))
 
 
 def grey(v):

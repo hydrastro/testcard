@@ -12,6 +12,7 @@ Gratings and wedges are computed from MHz or TV lines at the size drawn.
 
 import math
 import random
+from itertools import pairwise
 
 from ..registry import pattern
 from . import _portrait
@@ -596,7 +597,7 @@ def dff_colour(w, h, p, label):
 def _mono_gratings(svg, w, h, edges_y, mhzs, light, dark):
     """Full-width gratings, one band per frequency (MHz of a 52 us line
     across the whole width)."""
-    for (y0, y1), f in zip(zip(edges_y, edges_y[1:]), mhzs):
+    for (y0, y1), f in zip(pairwise(edges_y), mhzs, strict=True):
         svg.rect(0, y0 * h, w, (y1 - y0) * h, dark)
         _bars(svg, 0, y0 * h, w, y1 * h, w / (f * 52), light)
 
