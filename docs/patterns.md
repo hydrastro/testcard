@@ -116,6 +116,116 @@ level); each grey patch must look different from its neighbours (greyscale);
 the resolution patches must be equally sharp in the corners and the centre,
 with the low-contrast lines still visible.
 
+### `ueit`: UEIT-style card (Soviet universal chart)
+
+<img src="gallery/ueit.svg" width="480" alt="UEIT-style card (Soviet universal chart)">
+
+After the UEIT (УЭИТ), the universal electronic test chart of Soviet and
+Eastern Bloc television from the 1980s: a light grey grid on dark grey, a
+large disc, four corner discs with gratings, two rows of colour bars (the
+upper one desaturated, the lower one at 100%), a grey staircase, colour
+transitions, a hue ramp, and a row of gratings from 2 to 5 MHz.
+
+Check the circles for aspect ratio and the grid for geometry; the gratings (2,
+3, 4, 5 and back, in MHz of a 625-line picture, scaled to this one) and the
+corner discs (3 and 4 MHz) show sharpness in the middle and at the corners;
+the colour transitions and the two black panels with their light staircases
+show colour registration, smearing and ringing. The label goes in the box at
+the top of the disc.
+
+*Shows `--label`.*
+
+### `table-0249`: 0249-style resolution chart (Soviet)
+
+<img src="gallery/table-0249.svg" width="480" alt="0249-style resolution chart (Soviet)">
+
+After the Soviet resolution chart 0249 (Таблица 0249), the black-and-white
+card of Soviet television: a grid of grey cells round a white cross, a big
+circle with resolution wedges, grey scales above, below and beside the centre,
+groups of lines from 200 to 600 TV lines, and four corner circles with wedges
+in MHz.
+
+Read the horizontal resolution where the wedge lines merge (the numbers are TV
+lines per picture height); the line groups beside the circle are a quicker
+check of the same; the grey scales show whether all eight steps are distinct;
+the corner wedges show the sharpness at the corners; the circle and the cells
+the geometry. The cells along the edges (numbers and letters) and the
+arrowheads show how much of the picture is cut off. The label goes in the
+circle, top left.
+
+*Follows `--palette`; shows `--label`.*
+
+### `eia-1956`: EIA 1956-style resolution chart
+
+<img src="gallery/eia-1956.svg" width="480" alt="EIA 1956-style resolution chart">
+
+After the EIA Resolution Chart of 1956, the reference chart of American
+television cameras: a white circle on grey, a square frame of grey steps round
+converging resolution wedges (200 to 800 TV lines), a fine grating in the
+centre square, black bars above and below, and four corner circles with radial
+fans.
+
+Read the resolution where each wedge's lines stop being separate (the numbers
+are TV lines per picture height, on this picture's height); the gratings at
+the sides and corners are 200 lines; the grey steps show the tonal range; the
+corner fans the sharpness at the edges; the arrowheads and crosses at the
+edges the cropping. The label goes at the bottom.
+
+*Follows `--palette`; shows `--label`.*
+
+### `pm5540`: PM5540-style monochrome card
+
+<img src="gallery/pm5540.svg" width="480" alt="PM5540-style monochrome card">
+
+After the black-and-white round card of the Philips PM5540 generator, used by
+many stations before colour: a white grid on grey with a chequered edge, and
+in the circle black and white blocks, a grating that gets finer to the right,
+two rows of squares, and four grey steps.
+
+Check the circle for aspect ratio and the grid for geometry; the edge squares
+for overscan; the grating for sharpness (it runs from about 150 to 550 TV
+lines, on this picture's height); the squares and the black/white blocks for
+smearing and ringing; the grey steps for levels. The label goes in the white
+block at the top.
+
+*Follows `--palette`; shows `--label`.*
+
+### `ring-wedges`: Rings and wedges monochrome pattern
+
+<img src="gallery/ring-wedges.svg" width="480" alt="Rings and wedges monochrome pattern">
+
+An old black-and-white monoscope layout (circulated as a CBS pattern):
+concentric rings stepping from white through greys to black round a white
+centre, crossed by four fans of radial lines, with black and white bars at the
+sides and a thin ring round the whole picture.
+
+The rings show the grey scale and the circles the aspect ratio and linearity;
+the fans show the resolution (the lines merge into grey towards the centre:
+the closer to the centre they stay apart, the sharper the picture); the black
+and white side bars show streaking and ringing. The label goes in the white
+centre.
+
+*Follows `--palette`; shows `--label`.*
+
+### `china-hdtv`: Chinese HDTV-style card (16:9)
+
+<img src="gallery/china-hdtv.svg" width="480" alt="Chinese HDTV-style card (16:9)">
+
+After the Chinese national HDTV test card: a 16:9 grid of white lines on grey
+with a large circle, a zone plate filling the centre, multiburst patches from
+2 to 30 MHz, horizontal and vertical wedges in TV lines, chroma gratings
+(blue/yellow and red/cyan), 100% colour bars over a grey staircase, colour and
+skin-tone patches, edge transitions and a timing bar.
+
+The zone plate shows the finest detail and any scaling or moire; the
+multiburst numbers are MHz of 1080-line HD (74.25 MHz sampling), scaled to
+this picture; the wedges are TV lines per picture height; the chroma gratings
+show the colour resolution (4:2:2 and 4:2:0 blur the fine ones); the
+black/colour patches with a thin line show colour bleeding and delay. The
+label goes where "HDTV" is.
+
+*Shows `--label`.*
+
 ## Colour bars
 
 ### `smpte`: SMPTE colour bars (SD)

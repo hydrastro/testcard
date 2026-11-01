@@ -4,9 +4,10 @@
 
 ![Every pattern](docs/contact-sheet.svg)
 
-`testcard` draws 55 test cards and calibration patterns: the classic
+`testcard` draws 61 test cards and calibration patterns: the classic
 broadcast cards (PM5544, FuBK, the RCA monoscope, Test Card F, SMPTE
-RP 133), colour bars, black and white levels, gamma, ramps, zone
+RP 133, the Soviet UEIT and 0249, the EIA 1956 chart, the Chinese HDTV
+card), colour bars, black and white levels, gamma, ramps, zone
 plate, Siemens stars, safe areas, overscan, LCD inversion patterns and
 more. Every card is computed for the exact size you ask for, so lines
 land on whole pixels and circles stay round, from a 320×240 handheld to
@@ -98,7 +99,7 @@ open("star.svg", "w").write(svg.document())
 
 | Group | Patterns |
 |---|---|
-| Broadcast test cards | `pm5544` `pm5544-full` `fubk` `spectrum` `grid` `rca-monoscope` `test-card-f` `smpte-rp133` |
+| Broadcast test cards | `pm5544` `pm5544-full` `fubk` `spectrum` `grid` `rca-monoscope` `test-card-f` `smpte-rp133` `ueit` `table-0249` `eia-1956` `pm5540` `ring-wedges` `china-hdtv` |
 | Colour bars | `smpte` `smpte-hd` `ebu-bars` `ebu-bars-75` |
 | Levels | `black-level` `white-level` `pluge` `greyscale` `ramps` `gamma` |
 | Colour | `patches24` `hue-sweep` `solid-black` `solid-white` `solid-grey` `solid-red` `solid-green` `solid-blue` `solid-cyan` `solid-magenta` `solid-yellow` `colour-wheel` `cie-1931` |
@@ -121,7 +122,7 @@ Pictures and what each one is for: [docs/patterns.md](docs/patterns.md).
 
 Almost every card is pure vector graphics: shapes and gradients, so the
 SVG and PDF scale to any size and print sharply. Eight cards are pixel
-images on purpose, because what they test **is** individual pixels:
+images on purpose (and `china-hdtv` embeds a zone plate the same way), because what they test **is** individual pixels:
 
 | Card | Why it can't be a vector |
 |---|---|
@@ -143,6 +144,8 @@ the rows of pixels compressed with zlib, and a CRC32 per chunk (see
 
 The cards are original drawings of well-known layouts and standard
 geometry (SMPTE, EBU, ITU-R BT.814, EBU R95...), computed from scratch.
+Wedges and gratings are drawn to the TV lines or MHz they are labelled
+with, at the size asked, rather than scaled from the original.
 They don't copy broadcasters' artwork: no photos, no logos. Names like
 "PM5544" or "FuBK" identify the layout a card follows; the trademarks
 belong to their owners.

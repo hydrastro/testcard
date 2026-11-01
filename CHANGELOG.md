@@ -5,6 +5,16 @@ All notable changes are listed here. Versions follow
 
 ## Unreleased
 
+- 6 more broadcast cards, from around the world: `ueit` (the Soviet
+  УЭИТ universal chart), `table-0249` (the Soviet 0249 resolution chart),
+  `eia-1956` (the EIA resolution chart), `pm5540` (Philips' monochrome
+  round card), `ring-wedges` (rings and radial fans) and `china-hdtv`
+  (the Chinese 16:9 HDTV card, with an embedded zone plate). Their
+  wedges and gratings are computed from TV lines and MHz at the size
+  drawn.
+- PNG and PDF through rsvg-convert work for cards with embedded pixels
+  at 4K and up (`--unlimited`; libxml2 refused SVG files over 10 MB, so
+  e.g. `zoneplate -f pdf` failed at 3840x2160).
 - 11 new cards: `rca-monoscope` (the "Indian head" layout, with a
   geometric centre instead of the portrait), `test-card-f` (the frame,
   without the photo), `smpte-rp133` (medical displays), `ball-chart`,

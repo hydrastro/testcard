@@ -26,7 +26,9 @@ def _cairosvg(src, out, fmt):
 
 def _attempts(src, out, fmt):
     """(name, how) pairs, best first; how is a command or a function."""
-    yield "rsvg-convert", ["rsvg-convert", "-f", fmt, "-o", out, src]
+    # --unlimited: cards with embedded pixels (zone plates) pass libxml2's
+    # 10 MB limit at 4K and up
+    yield "rsvg-convert", ["rsvg-convert", "--unlimited", "-f", fmt, "-o", out, src]
     yield "cairosvg", _cairosvg
     yield "inkscape", ["inkscape", src, f"--export-type={fmt}", f"--export-filename={out}"]
     yield "magick", ["magick", src, out]
