@@ -226,7 +226,186 @@ label goes where "HDTV" is.
 
 *Shows `--label`.*
 
+### `rca-indian-head`: RCA Indian-head test pattern (with the portrait)
+
+<img src="gallery/rca-indian-head.svg" width="480" alt="RCA Indian-head test pattern (with the portrait)">
+
+The RCA test pattern of 1939, "Indian head" and all: the most famous card of
+early American television, drawn here to the original layout with its portrait
+(a 1938 drawing, public domain, as vector shapes). Around it: a big circle
+with crosses and diagonals, dashed bars marked 325/575 and 50/300, the wheel
+with four line wedges, two shaded grey sectors and a bullseye marked 30, four
+corner circles, and the stepped bars at the bottom.
+
+The wedges converge as they near the centre: where their lines merge is the
+resolution (the numbers are hundreds of TV lines on the original 525-line
+picture); the shaded sectors and the bars show the grey scale and streaking;
+the circles the aspect ratio and the linearity; the corner circles the focus
+at the edges. The portrait shows, as it always did, whether a picture simply
+looks right. The label goes at the bottom left.
+
+*Follows `--palette`; shows `--label`.*
+
+### `zenith`: Zenith-style monoscope
+
+<img src="gallery/zenith.svg" width="480" alt="Zenith-style monoscope">
+
+After the 1940s Zenith test pattern of Chicago's experimental station: two big
+circles, four fans of fine lines meeting at a grey centre disc with a channel
+number, and arcs crossed by a diagonal in two quadrants, on a screen with
+rounded corners. The call letters and the maker's logo are left out: the label
+takes the place of the first, the picture size of the second.
+
+The fans show the resolution (where the lines merge into grey); the circles
+and arcs the linearity and the aspect ratio; the rounded corners how much of
+the picture the screen cuts off.
+
+*Follows `--palette`; shows `--label`.*
+
+### `gb2097`: GB 2097-style round card (CCTV)
+
+<img src="gallery/gb2097.svg" width="480" alt="GB 2097-style round card (CCTV)">
+
+After the round card of Chinese television to the GB 2097 standard, long shown
+by CCTV: a grey grid with a chequered edge, coloured corner squares and side
+bars, and in a white disc an orange band, a grating that gets finer to the
+right, grey steps, a black band with ticks, 75% colour bars and black/white
+transitions.
+
+The corner squares and the side bars show the colour at the edges and the
+overscan; the grating the sharpness (about 150 to 450 TV lines); the grey
+steps the levels; the colour bars the decoding; the transitions at the bottom
+streaking and ringing. The label goes at the top of the disc.
+
+*Shows `--label`.*
+
+### `china-uhdtv`: Chinese UHDTV-style card (16:9, 4K)
+
+<img src="gallery/china-uhdtv.svg" width="480" alt="Chinese UHDTV-style card (16:9, 4K)">
+
+After the Chinese 4K UHDTV test card: a 16:9 grid on grey with a large circle
+and a framed centre, line gratings from 62.5 to 2160 TV lines, horizontal and
+vertical wedges from 360 to 2160 lines, magenta/green chroma bursts from 9.28
+to 148.5 MHz, pairs of nearly equal colours, 100% colour bars over a grey
+staircase, colour and grey ramps in the corners and a timing bar.
+
+The TV-line numbers are lines per picture height, so on a true 4K panel the
+2160-line gratings are one pixel on, one off: if they turn grey or show moire
+the picture is being scaled. The burst frequencies are for 3840 pixels at 594
+MHz, scaled to this width; the colour pairs show whether a display keeps close
+colours apart. The label goes where "UHDTV" is.
+
+*Shows `--label`.*
+
+### `dff-colour`: DFF-style colour card (East Germany)
+
+<img src="gallery/dff-colour.svg" width="480" alt="DFF-style colour card (East Germany)">
+
+After the colour test card of the Deutscher Fernsehfunk, East German
+television: a white grid on dark grey with a chequered edge, a thin circle,
+and across the middle 75% and 25% colour bars, chroma gratings, a grey scale,
+black and white steps with ticks, a black band, fine gratings round a black
+field with three dots, a hue ramp, a row of black and white squares, 100%
+colour bars and a black box.
+
+The chroma gratings (1 to 4 MHz) show how much colour detail gets through; the
+25% bars low-level colour; the black and white steps and squares streaking and
+ringing; the fine gratings (4 and 5 MHz) the luminance sharpness; the hue ramp
+smoothness and banding. The label goes in the black box at the bottom.
+
+*Shows `--label`.*
+
+### `dff-mono`: DFF-style monochrome card (East Germany)
+
+<img src="gallery/dff-mono.svg" width="480" alt="DFF-style monochrome card (East Germany)">
+
+After the black-and-white card of the Deutscher Fernsehfunk: five bands of
+gratings across the top half, getting finer downwards, and a black lower half
+with grey steps, a white bar, tick marks along the bottom and a thin circle
+over everything.
+
+The gratings (1.5 to 5.5 MHz across the line, scaled to this width) show the
+sharpness: count the bands that stay distinct. The grey steps show the levels;
+the white bar and the steps streaking and ringing on the black; the circle the
+aspect ratio. The label goes on the black, bottom left.
+
+*Follows `--palette`; shows `--label`.*
+
+### `ebu-mono`: EBU-style monochrome card
+
+<img src="gallery/ebu-mono.svg" width="480" alt="EBU-style monochrome card">
+
+After the European Broadcasting Union's black-and-white test card: five bands
+of gratings from 1 to 5 MHz, a row of white and black fields with a thin white
+line, and a black field with a ten-step grey scale.
+
+The gratings show how far the sharpness reaches; the white/black edges and the
+thin line streaking, ringing and smearing; the grey scale the black level,
+gamma and white clipping. The label goes in the black field.
+
+*Follows `--palette`; shows `--label`.*
+
+### `oud-testbeeld`: Old Dutch chequerboard card
+
+<img src="gallery/oud-testbeeld.svg" width="480" alt="Old Dutch chequerboard card">
+
+After the old Dutch test card ("oud testbeeld"): a chequerboard of four greys,
+light rows of light grey and white between dark rows of black and grey, with
+eight blocks of saturated colour in the middle: green and magenta, blue and
+yellow, each beside its complement.
+
+The squares show the geometry and the overscan (every edge square should be
+whole and equal); the grey pairs the levels near black and near white; the
+complementary colour pairs side by side colour bleeding and registration, and
+the colour decoding.
+
+### `stand-by`: "Please stand by" glitch card
+
+<img src="gallery/stand-by.svg" width="480" alt=""Please stand by" glitch card">
+
+The "technical difficulties" screen: colour bars torn into strips that slip
+sideways, blocks of digital break-up, and a black band with the message,
+PLEASE STAND BY unless a label is given. Not a measurement card: for a screen
+that should say the picture is off on purpose. The tearing is the same every
+time for the same size.
+
+*Follows `--palette`; shows `--label`.*
+
 ## Colour bars
+
+### `bbc-electronic`: BBC electronic card-style steps and bars
+
+<img src="gallery/bbc-electronic.svg" width="480" alt="BBC electronic card-style steps and bars">
+
+After the BBC's electronic test card: a white grid on black, a seven-step grey
+scale from black to white, 100% colour bars and a row of reverse blocks under
+them.
+
+The grey steps show the black level, white level and gamma (each step
+distinct, none clipped or crushed); the bars the colour decoding; the reverse
+blocks under the blue, magenta and cyan bars, seen through a blue-only display
+mode, line up the colour and hue as with SMPTE bars. The label goes in the
+black band at the bottom.
+
+*Shows `--label`.*
+
+### `ntv7`: NTV7-style test pattern (Malaysia)
+
+<img src="gallery/ntv7.svg" width="480" alt="NTV7-style test pattern (Malaysia)">
+
+After the test pattern of the Malaysian channel NTV7 (the logo left out): grey
+steps and black fields with a white line and a magenta pulse, a row of colour
+transitions and a grating that gets finer to the right, a green to magenta
+ramp, 100% colour bars, black and white fields with thin lines, a red band and
+a grey band.
+
+The grating shows the sharpness (where it turns grey); the thin lines and the
+black/white edges ringing and streaking; the magenta pulse and the colour
+transitions colour smearing and delay between colour and brightness; the ramp
+smoothness and banding; the red band the colour saturation. The label goes in
+the grey band.
+
+*Shows `--label`.*
 
 ### `smpte`: SMPTE colour bars (SD)
 

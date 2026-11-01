@@ -5,6 +5,14 @@ All notable changes are listed here. Versions follow
 
 ## Unreleased
 
+- 11 more cards: `rca-indian-head` (the 1939 RCA card with its
+  portrait, stored as vector shapes and following the palette),
+  `zenith` (the Zenith monoscope), `gb2097` (the CCTV round card),
+  `china-uhdtv` (the Chinese 4K card, gratings up to 2160 TV lines),
+  `dff-colour` and `dff-mono` (East German DFF), `ebu-mono` (the EBU
+  black-and-white card), `oud-testbeeld` (the old Dutch chequerboard),
+  `stand-by` (a "please stand by" glitch screen), and in the bars group
+  `bbc-electronic` and `ntv7`.
 - 6 more broadcast cards, from around the world: `ueit` (the Soviet
   УЭИТ universal chart), `table-0249` (the Soviet 0249 resolution chart),
   `eia-1956` (the EIA resolution chart), `pm5540` (Philips' monochrome

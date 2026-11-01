@@ -115,7 +115,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         with open(target, encoding="utf-8") as f:
             doc = f.read()
-        self.assertEqual(doc.count("<svg"), 1 + 4)
+        from testcard.registry import select
+        self.assertEqual(doc.count("<svg"), 1 + len(select(["bars"])))
 
     def test_markdown_lists_everything(self):
         code, out, _ = run("--markdown")

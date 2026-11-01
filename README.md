@@ -4,10 +4,11 @@
 
 ![Every pattern](docs/contact-sheet.svg)
 
-`testcard` draws 61 test cards and calibration patterns: the classic
-broadcast cards (PM5544, FuBK, the RCA monoscope, Test Card F, SMPTE
-RP 133, the Soviet UEIT and 0249, the EIA 1956 chart, the Chinese HDTV
-card), colour bars, black and white levels, gamma, ramps, zone
+`testcard` draws 72 test cards and calibration patterns: the classic
+broadcast cards (PM5544, FuBK, the RCA Indian head, Test Card F, SMPTE
+RP 133, the Soviet UEIT and 0249, the EIA 1956 chart, the Zenith
+monoscope, the East German DFF and Chinese GB 2097, HDTV and UHDTV
+cards...), colour bars, black and white levels, gamma, ramps, zone
 plate, Siemens stars, safe areas, overscan, LCD inversion patterns and
 more. Every card is computed for the exact size you ask for, so lines
 land on whole pixels and circles stay round, from a 320×240 handheld to
@@ -99,8 +100,8 @@ open("star.svg", "w").write(svg.document())
 
 | Group | Patterns |
 |---|---|
-| Broadcast test cards | `pm5544` `pm5544-full` `fubk` `spectrum` `grid` `rca-monoscope` `test-card-f` `smpte-rp133` `ueit` `table-0249` `eia-1956` `pm5540` `ring-wedges` `china-hdtv` |
-| Colour bars | `smpte` `smpte-hd` `ebu-bars` `ebu-bars-75` |
+| Broadcast test cards | `pm5544` `pm5544-full` `fubk` `spectrum` `grid` `rca-monoscope` `test-card-f` `smpte-rp133` `ueit` `table-0249` `eia-1956` `pm5540` `ring-wedges` `china-hdtv` `rca-indian-head` `zenith` `gb2097` `china-uhdtv` `dff-colour` `dff-mono` `ebu-mono` `oud-testbeeld` `stand-by` |
+| Colour bars | `smpte` `smpte-hd` `ebu-bars` `ebu-bars-75` `bbc-electronic` `ntv7` |
 | Levels | `black-level` `white-level` `pluge` `greyscale` `ramps` `gamma` |
 | Colour | `patches24` `hue-sweep` `solid-black` `solid-white` `solid-grey` `solid-red` `solid-green` `solid-blue` `solid-cyan` `solid-magenta` `solid-yellow` `colour-wheel` `cie-1931` |
 | Geometry | `crosshatch` `dots` `aspect` `safe-areas` `overscan` `border` `ruler` `ball-chart` `keystone` |
@@ -149,6 +150,13 @@ with, at the size asked, rather than scaled from the original.
 They don't copy broadcasters' artwork: no photos, no logos. Names like
 "PM5544" or "FuBK" identify the layout a card follows; the trademarks
 belong to their owners.
+
+One exception: `rca-indian-head` carries the portrait of the 1939 RCA
+card, a 1938 drawing that is treated as public domain. It is stored as
+vector shapes (from the grey-level trace hosted on Wikimedia Commons),
+compressed in `src/testcard/patterns/_portrait.py`, so it stays sharp at
+any size and takes the palette's colours like the rest of the card.
+`rca-monoscope` is the same idea without the portrait.
 
 ## Develop
 
