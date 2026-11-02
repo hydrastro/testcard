@@ -54,6 +54,7 @@ testcard all -s 3840x2160,1366x768 -o cards/
 testcard pm5544 -f svg -o - | display   # SVG on standard output
 testcard pm5544 -p xrdb                 # in your terminal's colours
 testcard --list --long                  # what each card is for
+testcard all --show                     # all of them full screen: n, p, q
 ```
 
 Show a card full screen with any image viewer, e.g. `feh -F card.png`,

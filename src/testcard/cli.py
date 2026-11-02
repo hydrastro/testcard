@@ -5,9 +5,12 @@ import difflib
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import textwrap
+from concurrent.futures import ThreadPoolExecutor
 
 from . import __version__, palettes, render
 from .registry import GROUPS, PATTERNS, select
@@ -26,6 +29,8 @@ examples:
   testcard all -s 320x180 --contact-sheet sheet.png
                                          every card on one page
   testcard --list --long                 what each card is for
+  testcard all --show                    every card full screen: n next,
+                                         p previous, q quit
 """
 
 
@@ -132,6 +137,35 @@ def contact_sheet(cards, columns=6):
     return sheet
 
 
+# Full-screen image viewers that page with n / p and quit with q, best first.
+VIEWERS = (
+    ("feh", ["feh", "--fullscreen", "--hide-pointer", "--image-bg", "black", "--quiet"]),
+    ("nsxiv", ["nsxiv", "-f", "-b", "-q"]),
+    ("sxiv", ["sxiv", "-f", "-b", "-q"]),
+)
+
+
+def show(chosen, size, pal, label):
+    """Draw the cards at SIZE and page through them full screen (n or Space
+    next, p or Backspace previous, q quit) in the first viewer found."""
+    viewer = next((cmd for name, cmd in VIEWERS if shutil.which(name)), None)
+    if viewer is None:
+        raise render.RenderError("--show needs an image viewer: feh, nsxiv or sxiv")
+    with tempfile.TemporaryDirectory(prefix="testcard-") as tmp:
+        files = [os.path.join(tmp, f"{i:03d}-{p.name}.png") for i, p in enumerate(chosen)]
+        print(f"testcard: drawing {len(files)} card(s) at {size[0]}x{size[1]}...",
+              file=sys.stderr)
+
+        def draw(job):
+            pattern, target = job
+            render.write(pattern.draw(*size, pal, label), target, "png")
+
+        # rsvg-convert runs as a child process, so threads keep every core busy
+        with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+            list(pool.map(draw, zip(chosen, files, strict=True)))
+        return subprocess.run(viewer + files, check=False).returncode
+
+
 def build_parser():
     ap = argparse.ArgumentParser(
         prog="testcard",
@@ -156,6 +190,9 @@ def build_parser():
     ap.add_argument("--contact-sheet", metavar="FILE",
                     help="draw all chosen cards, small, on one page instead")
     ap.add_argument("--columns", type=int, default=6, help="columns of the contact sheet")
+    ap.add_argument("--show", action="store_true",
+                    help="show the cards full screen, in order: n next, p previous, q quit "
+                         "(needs feh, nsxiv or sxiv)")
     ap.add_argument("--list", action="store_true", help="list the patterns")
     ap.add_argument("--long", action="store_true", help="with --list: explain each one")
     ap.add_argument("--markdown", action="store_true", help=argparse.SUPPRESS)
@@ -185,7 +222,12 @@ def main(argv=None):
     except ValueError as e:
         ap.error(str(e))
 
+    if args.show and (args.output or args.contact_sheet):
+        ap.error("--show draws to the screen: leave out --output and --contact-sheet")
+
     try:
+        if args.show:
+            return show(chosen, sizes[0], pals[0], args.label)
         if args.contact_sheet:
             cards = [(p, p.draw(*sizes[0], pals[0], args.label)) for p in chosen]
             out = args.contact_sheet

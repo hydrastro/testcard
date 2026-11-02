@@ -5,6 +5,9 @@ All notable changes are listed here. Versions follow
 
 ## Unreleased
 
+- `--show`: page through the chosen cards full screen, at this screen's
+  size (`testcard all --show`): `n` or Space next, `p` or Backspace
+  previous, `q` quit. Uses feh, nsxiv or sxiv.
 - Python 3.10 or newer: 3.9 is past its end of life, and CI runners no
   longer provide it.
 - 11 more cards: `rca-indian-head` (the 1939 RCA card with its

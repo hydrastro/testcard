@@ -135,6 +135,29 @@ class CliTests(unittest.TestCase):
         with open(pdf, "rb") as f:
             self.assertEqual(f.read(5), b"%PDF-")
 
+    @unittest.skipUnless(HAVE_RENDERER, "rsvg-convert not installed")
+    def test_show_pages_the_cards_in_order(self):
+        # a fake feh that records what it was asked to show
+        bindir, log = self.path("bin"), self.path("feh.log")
+        os.mkdir(bindir)
+        with open(os.path.join(bindir, "feh"), "w", encoding="utf-8") as f:
+            f.write(f"#!/bin/sh\nfor a; do echo \"$a\"; done > {log}\n")
+        os.chmod(os.path.join(bindir, "feh"), 0o755)
+        path = os.environ["PATH"]
+        os.environ["PATH"] = bindir + os.pathsep + path
+        self.addCleanup(os.environ.__setitem__, "PATH", path)
+        code, _, err = run("bars", "-s", "64x36", "--show")
+        self.assertEqual(code, 0, err)
+        with open(log, encoding="utf-8") as f:
+            shown = [a for a in f.read().split("\n") if a.endswith(".png")]
+        from testcard.registry import select
+        names = [p.name for p in select(["bars"])]
+        self.assertEqual([os.path.basename(a)[4:-4] for a in shown], names)
+        self.assertIn("--fullscreen", open(log, encoding="utf-8").read())
+
+    def test_show_refuses_output(self):
+        self.assertEqual(run("bars", "--show", "-o", self.path("x"))[0], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
