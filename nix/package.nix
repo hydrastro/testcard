@@ -34,7 +34,7 @@ python3Packages.buildPythonApplication {
     python3Packages.unittestCheckHook
     librsvg
   ];
-  unittestFlagsArray = [
+  unittestFlags = [
     "-s"
     "tests"
   ];
